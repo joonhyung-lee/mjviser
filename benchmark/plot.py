@@ -56,7 +56,14 @@ for ax, name, (old, new) in zip(
       arrowstyle="->", color="#C9AEF7", lw=2.2, mutation_scale=13, shrinkA=2, shrinkB=2
     ),
   )
-  ax.text((1 + ratio) / 2, 0.16, f"{1 - ratio:.1%}", ha="center", va="center", size=10)
+  ax.text(
+    (1 + ratio) / 2,
+    0.16,
+    f"{ratio - 1:+.1%}".replace("-", "−"),
+    ha="center",
+    va="center",
+    size=10,
+  )
   ax.set(xlim=(0, 1), ylim=(-0.445, 1.445))
   ax.set_axis_off()
 fig.savefig(root / "comparison.png", dpi=200)
