@@ -47,6 +47,17 @@ for ax, name, values in zip(
       color="#17283F",
       size=9,
     )
+  reduction = 1 - values[1] / values[0]
+  ax.annotate(
+    f"↓ ({reduction:.1%})",
+    xy=(values[1] + 0.035 * medians.max(), 0),
+    xytext=(27, 0),
+    textcoords="offset points",
+    va="center",
+    color=colors[1],
+    weight="bold",
+    fontsize=9,
+  )
   ax.set(xlim=(0, medians.max() * 1.45), ylim=(-0.45, 1.45))
   ax.set_axis_off()
 fig.text(
