@@ -28,4 +28,4 @@ Each row in the JSON files contains three separate wall times in milliseconds. T
 2. `merge_geoms` on a compiled MuJoCo model with a single mesh.
 3. `ViserMujocoScene` construction with one environment and no browser connected.
 
-One warmup precedes nine timed repetitions per size. The plot shows the largest size on a shared linear scale. Compilation, server startup, network transfer and browser rendering are outside the timed sections. The recorded results are from an Apple M4 Pro with Python 3.14.6, NumPy 2.4.3, trimesh 4.11.5 and MuJoCo 4.0.1. Absolute times vary by machine.
+One warmup precedes nine timed repetitions per size. The plot shows the largest size with each before bar set to 100%. Compilation, server startup, network transfer and browser rendering are outside the timed sections. The recorded results are from an Apple M4 Pro with Python 3.14.6, NumPy 2.4.3, trimesh 4.11.5 and MuJoCo 4.0.1. Absolute times vary by machine.

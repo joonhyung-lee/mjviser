@@ -15,56 +15,48 @@ before, after = (
 for a, b in zip(before, after, strict=True):
   assert a["vertices"] == b["vertices"] and a["sha256"] == b["sha256"]
 
-fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.08))
-fig.subplots_adjust(left=0.03, right=0.975, bottom=0.22, top=0.68, wspace=0.18)
-colors = ["#8795A9", "#007A72"]
-fig.text(
-  0.03, 0.89, f"{a['vertices']:,} vertices", color="#17283F", weight="bold", size=11
-)
+fig, axes = plt.subplots(1, 3, figsize=(8.1, 1.47))
+fig.subplots_adjust(left=0.012, right=0.988, bottom=0.04, top=0.668, wspace=0.065)
+colors = ["#CCCCCC", "#CEFBD1"]
+fig.text(0.012, 0.866, f"{a['vertices']:,} vertices", weight="bold", size=10)
+fig.text(0.30, 0.866, f"Median of {len(a['ms'])} runs, each baseline = 100%", size=8.5)
 fig.legend(
   [Patch(color=c) for c in colors],
   ["Before", "After"],
   ncols=2,
   frameon=False,
   loc="upper right",
-  bbox_to_anchor=(0.986, 1.0),
-  handlelength=1,
-  columnspacing=1.3,
+  bbox_to_anchor=(0.99, 0.98),
+  borderaxespad=0,
+  handlelength=1.2,
+  columnspacing=1,
   fontsize=9,
 )
 medians = np.array([np.median(row["ms"], axis=0) for row in (a, b)])
-for ax, name, values in zip(
+for ax, name, (old, new) in zip(
   axes, ["Color check", "Mesh merge", "Scene setup"], medians.T
 ):
-  ax.set_title(name, loc="left", size=10, pad=6, color="#17283F")
-  ax.barh([1, 0], values, height=0.55, color=colors)
-  for y, v in zip([1, 0], values):
-    ax.text(
-      v + 0.035 * medians.max(),
-      y,
-      f"{v:.2f}" if v < 1 else f"{v:.1f}",
-      va="center",
-      color="#17283F",
-      size=9,
-    )
-  reduction = 1 - values[1] / values[0]
-  ax.annotate(
-    f"↓ ({reduction:.1%})",
-    xy=(values[1] + 0.035 * medians.max(), 0),
-    xytext=(27, 0),
-    textcoords="offset points",
+  ratio = new / old
+  ax.set_title(name, loc="left", size=10, pad=4)
+  ax.barh([1, 0], [1, ratio], height=0.89, color=colors)
+  ax.text(0.033, 1, f"{old:.1f} ms", va="center", size=10)
+  # A sub-percent bar is too short to contain its value. Keep its true length.
+  ax.text(
+    0.033,
+    0.14 if ratio < 0.3 else 0,
+    f"{new:.2f} ms" if new < 1 else f"{new:.1f} ms",
     va="center",
-    color=colors[1],
-    weight="bold",
-    fontsize=9,
+    size=10,
   )
-  ax.set(xlim=(0, medians.max() * 1.45), ylim=(-0.45, 1.45))
+  ax.annotate(
+    "",
+    xy=(ratio, -0.16),
+    xytext=(1, -0.16),
+    arrowprops=dict(
+      arrowstyle="->", color="#C9AEF7", lw=2.2, mutation_scale=13, shrinkA=2, shrinkB=2
+    ),
+  )
+  ax.text((1 + ratio) / 2, 0.16, f"{1 - ratio:.1%}", ha="center", va="center", size=10)
+  ax.set(xlim=(0, 1), ylim=(-0.445, 1.445))
   ax.set_axis_off()
-fig.text(
-  0.03,
-  0.065,
-  f"Median ms, {len(a['ms'])} runs per case. Shared scale. Lower is faster.",
-  size=8.5,
-  color="#465770",
-)
 fig.savefig(root / "comparison.png", dpi=200)
